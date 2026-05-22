@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Valorant Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b35;
+      --surface-2: #17213f;
+      --border: rgba(255,255,255,0.08);
+      --text: #f7f8ff;
+      --muted: #98a5d7;
+      --primary: #a351ff;
+      --primary-2: #4e7cff;
+      --accent: #00d4ff;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+      font-family: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(163,81,255,0.25), transparent 20%),
+                  radial-gradient(circle at bottom right, rgba(0,212,255,0.18), transparent 18%),
+                  linear-gradient(180deg, #0b1220 0%, #080b18 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    .profile-shell {
+      width: min(100%, 980px);
+      background: rgba(15, 20, 40, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .profile-card {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 2.5rem;
+      font-weight: 800;
+      box-shadow: 0 18px 38px rgba(163,81,255,0.25);
+    }
+    .profile-meta {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .profile-meta .name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .profile-meta .role {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .profile-meta .handle {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+      padding: 0.6rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      color: #cfd5ff;
+    }
+    .profile-meta .handle i {
+      color: #ff5d8f;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 22px;
+      padding: 1.35rem 1.4rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .stat-box small {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+    }
+    .stat-box strong {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+    .content {
+      display: grid;
+      gap: 1rem;
+      padding: 2rem;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 26px;
+      padding: 1.75rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .card-title h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(163,81,255,0.12);
+      color: var(--primary);
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .tracker-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 1.3rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .tracker-card strong {
+      font-size: 1.35rem;
+    }
+    .tracker-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .progress-line {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 82%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    @media (max-width: 860px) {
+      .topbar, .tracker-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="profile-shell">
+    <div class="topbar">
+      <div class="profile-card">
+        <div class="avatar">IG</div>
+        <div class="profile-meta">
+          <div class="name">YourName</div>
+          <div class="role">Instagram Creator • Valorant Tracker</div>
+          <div class="handle"><i class="ti ti-brand-instagram"></i>@your.ig.handle</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <small>Followers</small>
+          <strong>18.4k</strong>
+        </div>
+        <div class="stat-box">
+          <small>Matches</small>
+          <strong>2.6k</strong>
+        </div>
+        <div class="stat-box">
+          <small>Peak RR</small>
+          <strong>2,650</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <div class="card-title">
+          <h2>Valorant Profile</h2>
+          <span class="badge-pill">Immortal</span>
+        </div>
+        <div class="tracker-grid">
+          <div class="tracker-card">
+            <small>Rank</small>
+            <strong>Immortal 2</strong>
+            <p>Current rank in competitive matches with an average win streak value.</p>
+          </div>
+          <div class="tracker-card">
+            <small>Daily Rating</small>
+            <strong>85%</strong>
+            <p>Performance assessed from recent games and K/D ratio trends.</p>
+          </div>
+          <div class="tracker-card">
+            <small>Average K/D</small>
+            <strong>1.32</strong>
+            <p>Kill to death ratio across the last 30 ranked matches.</p>
+          </div>
+          <div class="tracker-card">
+            <small>Win Rate</small>
+            <strong>59%</strong>
+            <p>Win percentage in the latest season with the top played agent.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>Tracker Summary</h2>
+          <span class="badge-pill">Performance</span>
+        </div>
+        <div class="tracker-card">
+          <small>Weekly Progress</small>
+          <strong>82 / 100</strong>
+          <div class="progress-line"><div class="progress-fill"></div></div>
+          <p>You are trending upward with consistent improvement in headshot accuracy and clutch rounds.</p>
+        </div>
+      </div>
+
+      <div class="card footer-note">
+        This profile card is a custom HTML layout for Instagram-style presentation, including Valorant tracking stats. Replace placeholders with your actual handle, rank, and match data to personalize.
+      </div>
+    </div>
+  </section>
+</body>
+</html>

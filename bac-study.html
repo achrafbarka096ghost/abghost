@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bac Study 🇲🇦 — Révision Sciences 2BAC Maroc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  :root {
+    --purple-50:#EEEDFE;--purple-200:#AFA9EC;--purple-400:#7F77DD;--purple-600:#534AB7;--purple-800:#3C3489;
+    --teal-50:#E1F5EE;--teal-600:#0F6E56;--teal-800:#085041;
+    --amber-50:#FAEEDA;--amber-600:#854F0B;
+    --bg:#f8f7ff;--card:#ffffff;--border:#e4e2f5;--text:#1a1830;--muted:#6b6888;
+    --radius:14px;--radius-sm:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  .container{max-width:700px;margin:0 auto;padding:1.5rem 1rem 4rem}
+  .header{text-align:center;padding:2rem 0 1.5rem}
+  .header h1{font-size:28px;font-weight:600;color:var(--purple-800)}
+  .header p{font-size:14px;color:var(--muted);margin-top:4px}
+  .badge{display:inline-block;background:var(--purple-50);color:var(--purple-800);font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500;margin-top:8px;border:1px solid var(--purple-200)}
+  .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+  .tab{flex:1;min-width:80px;padding:8px 6px;border:none;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:13px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+  .tab.active{background:var(--purple-400);color:#fff;font-weight:500}
+  .tab:hover:not(.active){background:var(--purple-50);color:var(--purple-800)}
+  .section{display:none}.section.active{display:block}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:12px}
+  .matiere-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1rem}
+  .matiere-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;cursor:pointer;text-align:center;transition:all .15s}
+  .matiere-card:hover{border-color:var(--purple-400);background:var(--purple-50)}
+  .matiere-card.selected{border:2px solid var(--purple-400);background:var(--purple-50)}
+  .matiere-card i{font-size:26px;color:var(--purple-400);display:block;margin-bottom:6px}
+  .matiere-card span{font-size:13px;font-weight:500}
+  .cours-list{list-style:none}
+  .cours-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .cours-item:last-child{border-bottom:none}
+  .cours-num{background:var(--purple-50);color:var(--purple-800);font-size:12px;font-weight:600;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:2px;flex-shrink:0}
+  .cours-text{flex:1}
+  .cours-title{font-size:14px;font-weight:500;color:var(--text)}
+  .cours-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .prog-bar{height:5px;background:var(--purple-50);border-radius:3px;margin-top:6px;overflow:hidden}
+  .prog-fill{height:100%;border-radius:3px;background:var(--purple-400);transition:width .4s ease}
+  .fiche-tag{display:inline-block;background:var(--teal-50);color:var(--teal-600);font-size:11px;padding:2px 8px;border-radius:20px;margin-bottom:8px;font-weight:500}
+  .fiche-title{font-size:15px;font-weight:500;margin-bottom:6px}
+  .fiche-body{font-size:13px;color:var(--muted);line-height:1.7}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.875rem;text-align:center}
+  .stat-val{font-size:22px;font-weight:600;color:var(--purple-800)}
+  .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+  .quiz-q{font-size:15px;font-weight:500;margin-bottom:14px;line-height:1.5}
+  .quiz-opt{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font-size:13px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s}
+  .quiz-opt:hover{background:var(--purple-50);border-color:var(--purple-200)}
+  .quiz-opt.correct{background:#E1F5EE;border-color:#1D9E75;color:var(--teal-800)}
+  .quiz-opt.wrong{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+  .planning-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .day-col{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 4px;text-align:center}
+  .day-name{font-size:10px;color:var(--muted);font-weight:600;margin-bottom:6px;text-transform:uppercase}
+  .day-slot{border:1px solid var(--border);border-radius:6px;padding:5px 3px;font-size:10px;color:var(--muted);margin-bottom:4px;cursor:pointer;transition:all .15s;background:var(--card);min-height:28px;display:flex;align-items:center;justify-content:center}
+  .day-slot:hover{border-color:var(--purple-400)}
+  select,input[type=text]{padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card);color:var(--text);font-size:13px;font-family:'Outfit',sans-serif;width:100%;margin-bottom:10px;outline:none}
+  select:focus,input[type=text]:focus{border-color:var(--purple-400)}
+  .ai-btn{width:100%;padding:11px;background:var(--purple-50);border:1px solid var(--purple-200);border-radius:var(--radius-sm);color:var(--purple-800);font-size:13px;font-family:'Outfit',sans-serif;cursor:pointer;margin-top:8px;font-weight:500;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+  .ai-btn:hover{background:var(--purple-200)}
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .quick-btn{padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card);color:var(--muted);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s;text-align:left}
+  .quick-btn:hover{background:var(--purple-50);color:var(--purple-800);border-color:var(--purple-200)}
+  .ai-note{font-size:12px;color:var(--muted);background:var(--purple-50);border:1px solid var(--purple-200);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🇲🇦 Bac Study</h1>
+    <p>Plateforme de révision — Terminale Sciences</p>
+    <span class="badge">2BAC Sciences · SVT & PC</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('cours',this)"><i class="ti ti-book"></i> Cours</button>
+    <button class="tab" onclick="showTab('fiches',this)"><i class="ti ti-file-text"></i> Fiches</button>
+    <button class="tab" onclick="showTab('quiz',this)"><i class="ti ti-bulb"></i> QCM</button>
+    <button class="tab" onclick="showTab('planning',this)"><i class="ti ti-calendar"></i> Planning</button>
+  </div>
+
+  <!-- COURS -->
+  <div id="tab-cours" class="section active">
+    <div class="matiere-grid">
+      <div class="matiere-card selected" onclick="selectMatiere(this,'svt')"><i class="ti ti-dna"></i><span>SVT</span></div>
+      <div class="matiere-card" onclick="selectMatiere(this,'pc')"><i class="ti ti-atom"></i><span>PC</span></div>
+      <div class="matiere-card" onclick="selectMatiere(this,'maths')"><i class="ti ti-math"></i><span>Maths</span></div>
+      <div class="matiere-card" onclick="selectMatiere(this,'philo')"><i class="ti ti-brain"></i><span>Philosophie</span></div>
+    </div>
+    <div id="cours-content"></div>
+  </div>
+
+  <!-- FICHES -->
+  <div id="tab-fiches" class="section">
+    <select id="fiche-matiere" onchange="showFiches()">
+      <option value="svt">SVT</option>
+      <option value="pc">PC</option>
+      <option value="maths">Maths</option>
+    </select>
+    <div id="fiches-list"></div>
+  </div>
+
+  <!-- QCM -->
+  <div id="tab-quiz" class="section">
+    <div class="stat-row">
+      <div class="stat"><div class="stat-val" id="q-score">0</div><div class="stat-lbl">Score</div></div>
+      <div class="stat"><div class="stat-val" id="q-total">0</div><div class="stat-lbl">Répondues</div></div>
+      <div class="stat"><div class="stat-val" id="q-pct">—</div><div class="stat-lbl">Réussite</div></div>
+    </div>
+    <div class="card" id="quiz-card"></div>
+  </div>
+
+  <!-- PLANNING -->
+  <div id="tab-planning" class="section">
+    <div class="card">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Semaine de révision — clique pour assigner une matière</p>
+      <div class="planning-grid" id="planning-grid"></div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <p style="font-size:13px;font-weight:500;margin-bottom:8px">Légende</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="background:#EEEDFE;color:#3C3489;font-size:11px;padding:3px 10px;border-radius:20px">SVT</span>
+        <span style="background:#E1F5EE;color:#0F6E56;font-size:11px;padding:3px 10px;border-radius:20px">PC</span>
+        <span style="background:#FAEEDA;color:#854F0B;font-size:11px;padding:3px 10px;border-radius:20px">Maths</span>
+        <span style="background:#FBEAF0;color:#993556;font-size:11px;padding:3px 10px;border-radius:20px">Philo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COURS={
+  svt:[
+    {n:1,t:"La neurophysiologie",sub:"Influx nerveux, synapse, arc réflexe",prog:85},
+    {n:2,t:"La génétique",sub:"Mitose, méiose, hérédité mendélienne",prog:70},
+    {n:3,t:"L'immunologie",sub:"Réponse immunitaire, anticorps, vaccination",prog:55},
+    {n:4,t:"La digestion",sub:"Enzymes digestives, absorption intestinale",prog:40},
+    {n:5,t:"La reproduction",sub:"Gamètes, fécondation, développement embryonnaire",prog:30},
+  ],
+  pc:[
+    {n:1,t:"Mécanique",sub:"Lois de Newton, énergie, oscillateurs",prog:75},
+    {n:2,t:"Électricité",sub:"Circuits RC, RL, RLC — régimes transitoires",prog:60},
+    {n:3,t:"Thermodynamique",sub:"Premier et deuxième principes",prog:45},
+    {n:4,t:"Chimie organique",sub:"Alcools, acides carboxyliques, esters",prog:50},
+    {n:5,t:"Cinétique chimique",sub:"Vitesse de réaction, catalyse",prog:35},
+  ],
+  maths:[
+    {n:1,t:"Analyse",sub:"Limites, dérivation, intégration",prog:80},
+    {n:2,t:"Suites numériques",sub:"Suites arithmétiques et géométriques",prog:65},
+    {n:3,t:"Probabilités",sub:"Variables aléatoires, loi binomiale, normale",prog:55},
+    {n:4,t:"Géométrie dans l'espace",sub:"Plans, droites, produit scalaire",prog:40},
+  ],
+  philo:[
+    {n:1,t:"La liberté",sub:"Déterminisme, libre arbitre, responsabilité",prog:50},
+    {n:2,t:"La conscience",sub:"Conscience de soi, inconscient",prog:45},
+    {n:3,t:"La vérité",sub:"Vérité scientifique et vérité philosophique",prog:35},
+  ]
+};
+const FICHES={
+  svt:[
+    {tag:"Neurophysiologie",title:"Transmission synaptique",body:"La synapse est la zone de communication entre deux neurones. L'influx nerveux déclenche la libération de neurotransmetteurs dans la fente synaptique. Ces molécules se fixent sur les récepteurs du neurone post-synaptique et génèrent un nouveau potentiel d'action."},
+    {tag:"Génétique",title:"Mitose vs Méiose",body:"La mitose produit 2 cellules filles diploïdes identiques (2n). La méiose produit 4 cellules haploïdes (n) différentes génétiquement. La méiose se déroule en 2 divisions successives avec une seule réplication de l'ADN."},
+    {tag:"Immunologie",title:"Réponse immunitaire adaptative",body:"Elle comporte une réponse humorale (lymphocytes B → anticorps) et une réponse cellulaire (lymphocytes T cytotoxiques). Les anticorps neutralisent les antigènes en formant des complexes immuns."},
+    {tag:"Digestion",title:"Les enzymes digestives",body:"Amylase salivaire (amidon→maltose), pepsine gastrique (protéines→peptides), lipase pancréatique (lipides→AG+glycérol). L'absorption se fait principalement au niveau des villosités intestinales."},
+  ],
+  pc:[
+    {tag:"Mécanique",title:"2ème loi de Newton",body:"ΣF = m·a. La somme des forces appliquées à un objet est égale à la masse multipliée par l'accélération. Dans un référentiel galiléen, si ΣF = 0 alors a = 0 (principe d'inertie)."},
+    {tag:"Électricité",title:"Circuit RC — régime transitoire",body:"Charge : u_C(t) = E(1 − e^(−t/τ)) avec τ = RC. Décharge : u_C(t) = U₀·e^(−t/τ). La constante de temps τ représente le temps pour charger à 63% de la tension finale."},
+    {tag:"Chimie organique",title:"Estérification et hydrolyse",body:"Estérification : acide carboxylique + alcool ⇌ ester + eau. Réaction lente, limitée, athermique. Catalyseur : H₂SO₄. La saponification (hydrolyse basique) est totale et irréversible."},
+    {tag:"Cinétique",title:"Facteurs cinétiques",body:"La vitesse de réaction augmente avec : la température, la concentration des réactifs, et la présence d'un catalyseur. Un catalyseur abaisse l'énergie d'activation sans modifier l'état final."},
+  ],
+  maths:[
+    {tag:"Analyse",title:"Règles de dérivation",body:"(u·v)' = u'v + uv' | (u/v)' = (u'v − uv')/v² | (f∘g)' = g'·(f'∘g). Dérivées : (xⁿ)' = nxⁿ⁻¹, (eˣ)' = eˣ, (ln x)' = 1/x, (sin x)' = cos x, (cos x)' = −sin x."},
+    {tag:"Suites",title:"Suites arithmétiques et géométriques",body:"Arithmétique : u_n = u_0 + n·r — Somme = n·(u_0+u_{n-1})/2. Géométrique : u_n = u_0·qⁿ — Somme = u_0·(1−qⁿ)/(1−q) si q≠1."},
+  ]
+};
+const QUIZ=[
+  {q:"Quel est le rôle principal de l'ATP dans la cellule ?",opts:["Stockage d'information génétique","Transporteur d'énergie cellulaire","Catalyseur enzymatique","Composant de la membrane"],ans:1},
+  {q:"Quelle est la formule de la 2ème loi de Newton ?",opts:["E = mc²","F = mv","ΣF = ma","P = F/S"],ans:2},
+  {q:"Lors de la méiose, le nombre de chromosomes est :",opts:["Multiplié par 2","Conservé identique","Divisé par 2","Variable"],ans:2},
+  {q:"La constante de temps τ d'un circuit RC est :",opts:["τ = R/C","τ = RC","τ = R+C","τ = C/R"],ans:1},
+  {q:"Les anticorps sont produits par :",opts:["Lymphocytes T","Macrophages","Lymphocytes B (plasmocytes)","Neutrophiles"],ans:2},
+  {q:"La réaction d'estérification est :",opts:["Totale et rapide","Limitée et lente","Totale et lente","Limitée et rapide"],ans:1},
+  {q:"Le potentiel d'action nerveux est dû à des entrées massives de :",opts:["K⁺","Ca²⁺","Na⁺","Cl⁻"],ans:2},
+  {q:"Un référentiel galiléen est en translation :",opts:["Accélérée","Circulaire","Rectiligne uniforme","Quelconque"],ans:2},
+  {q:"La photosynthèse se déroule dans :",opts:["La mitochondrie","Le ribosome","Le chloroplaste","Le noyau"],ans:2},
+  {q:"Lors d'une réaction de saponification, l'hydrolyse est :",opts:["Limitée et lente","Totale et irréversible","Limitée et rapide","Réversible"],ans:1},
+];
+let qIdx=0,qScore=0,qTotal=0,answered=false;
+const days=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+const matieres=['SVT','PC','Maths','Philo',''];
+const mColors={'SVT':'#EEEDFE','PC':'#E1F5EE','Maths':'#FAEEDA','Philo':'#FBEAF0','':`var(--card)`};
+const mText={'SVT':'#3C3489','PC':'#0F6E56','Maths':'#854F0B','Philo':'#993556','':'var(--muted)'};
+const planningData=Array(7).fill(null).map((_,i)=>[i<5?['SVT','PC','Maths','SVT','PC'][i]:'',i<5?['PC','Maths','SVT','PC','SVT'][i]:'']);
+let currentMatiere='svt';
+
+function showTab(t,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  btn.classList.add('active');
+  if(t==='cours')renderCours(currentMatiere);
+  if(t==='fiches')showFiches();
+  if(t==='quiz')renderQuiz();
+  if(t==='planning')renderPlanning();
+}
+function selectMatiere(el,m){
+  document.querySelectorAll('.matiere-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');currentMatiere=m;renderCours(m);
+}
+function renderCours(m){
+  const list=COURS[m]||[];
+  document.getElementById('cours-content').innerHTML=`<div class="card"><ul class="cours-list">${list.map(c=>`<li class="cours-item"><div class="cours-num">${c.n}</div><div class="cours-text"><div class="cours-title">${c.t}</div><div class="cours-sub">${c.sub}</div><div class="prog-bar"><div class="prog-fill" style="width:${c.prog}%"></div></div></div></li>`).join('')}</ul></div>`;
+}
+function showFiches(){
+  const m=document.getElementById('fiche-matiere').value;
+  const list=FICHES[m]||[];
+  document.getElementById('fiches-list').innerHTML=list.map(f=>`<div class="card"><span class="fiche-tag">${f.tag}</span><p class="fiche-title">${f.title}</p><p class="fiche-body">${f.body}</p></div>`).join('');
+}
+function renderQuiz(){
+  const q=QUIZ[qIdx%QUIZ.length];answered=false;
+  document.getElementById('quiz-card').innerHTML=`<p class="quiz-q">Q${(qIdx%QUIZ.length)+1}/${QUIZ.length} — ${q.q}</p>${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQ(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}`;
+}
+function answerQ(i){
+  if(answered)return;answered=true;qTotal++;
+  const q=QUIZ[qIdx%QUIZ.length];
+  document.querySelectorAll('.quiz-opt').forEach((b,idx)=>{if(idx===q.ans)b.classList.add('correct');else if(idx===i&&i!==q.ans)b.classList.add('wrong')});
+  if(i===q.ans)qScore++;
+  document.getElementById('q-score').textContent=qScore;
+  document.getElementById('q-total').textContent=qTotal;
+  document.getElementById('q-pct').textContent=Math.round(qScore/qTotal*100)+'%';
+  setTimeout(()=>{qIdx++;renderQuiz()},1500);
+}
+function renderPlanning(){
+  document.getElementById('planning-grid').innerHTML=days.map((d,di)=>`<div class="day-col"><div class="day-name">${d}</div>${[0,1].map(si=>{const val=planningData[di][si]||'';return`<div class="day-slot" style="background:${mColors[val]||'var(--card)'};color:${mText[val]||'var(--muted)'};" onclick="cycleSlot(${di},${si})">${val||'+'}</div>`}).join('')}</div>`).join('');
+}
+function cycleSlot(di,si){
+  const cur=planningData[di][si]||'';
+  const idx=matieres.indexOf(cur);
+  planningData[di][si]=matieres[(idx+1)%matieres.length];
+  renderPlanning();
+}
+renderCours('svt');showFiches();renderQuiz();renderPlanning();
+</script>
+</body>
+</html>
